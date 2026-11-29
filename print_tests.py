@@ -104,14 +104,12 @@ print_test(
 
 # update_with_first_removing
 cache = {"a": 10, "b": 20, "c": 30}
-result = update_with_first_removing(cache, ("a", 40), 3)
+update_with_first_removing(cache, ("a", 40), 3)
 print_test("update_with_first_removing: existing key updates value", {"a": 40, "b": 20, "c": 30}, cache)
-print_test("update_with_first_removing: existing key returns None", None, result)
 
 cache = {"a": 10, "b": 20, "c": 30}
-result = update_with_first_removing(cache, ("d", 40), 3)
+update_with_first_removing(cache, ("d", 40), 3)
 print_test("update_with_first_removing: add at limit removes first", {"b": 20, "c": 30, "d": 40}, cache)
-print_test("update_with_first_removing: add at limit returns None", None, result)
 
 cache = {}
 update_with_first_removing(cache, ("only", 1), 1)

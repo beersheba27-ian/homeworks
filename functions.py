@@ -1,5 +1,5 @@
-from functools import reduce, cmp_to_key
-from bisect import insort
+from functools import reduce
+from itertools import islice
 
 def minMaxAvg (numbers: list[int])->dict[str, int]:
     """
@@ -56,5 +56,10 @@ def update_with_first_removing[K, V](cache: dict[K, V], entry: tuple[K, V], limi
     Example: "cache" - {"a":10, "b":20, "c":30} update_with_first_removing(cache, ("a", 40),3) will update pair with key "a"
     and cache will be {"a":40, "b":20, "c":30}; update_with_first_removing(cache, ("d", 40),3) will add new pair,but
     remove the first one, so cache will be { "b":20, "c":30, "d":40}
-    """        
+    """   
+    if cache and entry[0] not in cache and len(cache) == limit:
+        first_key = list(islice(cache, 1))[0]
+        cache.pop(first_key)
+    if entry[0] in cache or len(cache) < limit:
+        cache[entry[0]] = entry[1]
   
