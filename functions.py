@@ -1,9 +1,19 @@
+from functools import reduce
+
 def minMaxAvg (numbers: list[int])->dict[str, int]:
     """
     returns dictionary with minimal, maximal and rounded to int avg values
     that is dictionary with three pairs if list isn't empty and with no pairs otherwise
     additional requirement: to use function "reduce" (from functools import reduce)
     """
+    result = {}
+    size = len(numbers)
+    if size > 0:
+        result["min"] = min(numbers)
+        result["max"] = max(numbers)
+        result["avg"] = round(reduce(lambda acc, x: acc+x, numbers) / size)
+    return result
+
 def get_occurrences_counts(strings: list[str])->list[str]:
     """
     returns list of ordered strings
