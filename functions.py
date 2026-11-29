@@ -1,4 +1,5 @@
-from functools import reduce
+from functools import reduce, cmp_to_key
+from bisect import insort
 
 def minMaxAvg (numbers: list[int])->dict[str, int]:
     """
@@ -24,6 +25,15 @@ def get_occurrences_counts(strings: list[str])->list[str]:
       example: input list is ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"]
       the output list is ["lmn=>3", "y=>2", "a=>1", "ab=>1", "vs=>1"]
     """
+    result = []
+    if strings:
+        unique_counts_dict: dict[str, int] = {}
+        for sub in strings:
+            unique_counts_dict[sub] = unique_counts_dict.get(sub, 0) + 1
+        ordered = sorted(unique_counts_dict.items(), key=lambda x: (-x[1], x[0]))
+        result = [f"{value}=>{count}" for value, count in ordered]
+    return result
+
 def get_counts_strings(strings: list[str]) -> dict[int, list[str]] :
     """
     returns dictionary with an occurrence count as a key and sorted list of
