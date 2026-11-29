@@ -25,14 +25,13 @@ def get_occurrences_counts(strings: list[str])->list[str]:
       example: input list is ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"]
       the output list is ["lmn=>3", "y=>2", "a=>1", "ab=>1", "vs=>1"]
     """
-    result = []
-    if strings:
-        unique_counts_dict: dict[str, int] = {}
-        for sub in strings:
-            unique_counts_dict[sub] = unique_counts_dict.get(sub, 0) + 1
-        ordered = sorted(unique_counts_dict.items(), key=lambda x: (-x[1], x[0]))
-        result = [f"{value}=>{count}" for value, count in ordered]
-    return result
+    return [] if not strings else [f"{value}=>{count}" for value, count in _get_unique_counts_tuples(strings)]
+
+def _get_unique_counts_tuples(strings: list[str]) -> list[tuple[str, int]]:
+    count_dict: dict[str, int] = {}
+    for sub in strings:
+        count_dict[sub] = count_dict.get(sub, 0) + 1
+    return sorted(count_dict.items(), key=lambda x: (-x[1], x[0]))
 
 def get_counts_strings(strings: list[str]) -> dict[int, list[str]] :
     """
@@ -41,6 +40,13 @@ def get_counts_strings(strings: list[str]) -> dict[int, list[str]] :
     example:  input list is ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"],
     output dict is {3:["lmn"], 2:["y"], 1:["a","ab","vs"]} 
     """ 
+    result: dict[int, list[str]] = {}
+    if strings:
+        count_tuples = _get_unique_counts_tuples(strings)
+        for x in count_tuples:
+            result.setdefault(x[1], []).append(x[0])
+    return result
+
 def update_with_first_removing[K, V](cache: dict[K, V], entry: tuple[K, V], limit: int)->None:
     """
     if "cache" dictionary already has a key-value pair with first item of a given "entry" as the key
