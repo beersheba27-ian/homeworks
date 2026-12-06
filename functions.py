@@ -46,7 +46,16 @@ def decipher_list_text(list_text: list[str], key: str) -> str:
     - convert list of the numbers to list of the strings by 95-th numeral system 
     - get plain text by joining list of the strings and return it
     """ 
-    return "not implemented"
+    result = ""
+    if list_text:
+        decoded_groups = []
+        for ciphered_group in list_text:
+            number = _key_text_to_number(ciphered_group, key)
+            decoded_groups.append(_base95_number_to_text_group(number))
+
+        result = _restore_groups_and_remove_marker(decoded_groups, _GROUP_MARKER)
+
+    return result
 
 
 def _split_text_into_groups(plain_text: str) -> list[str]:
@@ -90,4 +99,30 @@ def _number_to_key_text(number: int, key: str) -> str:
     while number > 0:
         number, digit = divmod(number, baseX)
         result += key[digit]
-    return result[-1::-1]
+    return result[::-1]
+
+
+def _key_text_to_number(key_text: str, key: str) -> int:
+    """Convert a key-digit string into its non-negative integer value."""
+    result = 0
+    baseX = len(key)
+
+    for symbol in key_text:
+        result = result * baseX + key.index(symbol)
+
+    return result
+
+
+def _base95_number_to_text_group(number: int) -> str:
+    """Convert a base-95 value back into its printable-ASCII group."""
+    result = ""
+    while number > 0:
+        number, digit = divmod(number, 95)
+        result += chr(digit + 32)
+    return result[::-1]
+
+
+def _restore_groups_and_remove_marker(groups: list[str], marker: str) -> str:
+    """Remove the injected first-group marker and concatenate the text groups."""
+    groups[0] = groups[0].replace("xxx", "", count=1)
+    return "".join(groups)
