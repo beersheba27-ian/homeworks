@@ -129,16 +129,34 @@ print_test(
     decipher_list_text(["xxx   ", "A"], ASCII_KEY),
 )
 
-# final test
+# End-to-end tests across key bases and whitespace edge cases.
+for round_trip_text, round_trip_key in (
+    ("", ".-"),
+    ("a  b", ".-"),
+    ("   ", "abc"),
+    (" A  B ", "0123456789"),
+    ("xxxA", "lmn1$*/a9^%()"),
+    (ASCII_KEY, "abc"),
+):
+    encrypted_text = cipher_text(round_trip_text, round_trip_key)
+    print_test(
+        f"cipher/decipher round trip with key {round_trip_key!r}",
+        round_trip_text,
+        decipher_list_text(encrypted_text, round_trip_key),
+    )
+
+# Longer end-to-end test with a non-standard key.
 key = "lmn1$*/a9^%()"
 text = "Python is a popular programming language known for clear, readable code.\
 Programs combine instructions, functions,and reusable modules.\
- The standard library offers many features,and community packages add much more.\
- Good code uses clear names,small functions with only one return statement, and tests. "
+The standard library offers many features,and community packages add much more.\
+Good code uses clear names,small functions with only one return statement, and tests. "
 cipher: list[str] = cipher_text(text, key)
-def __get_result_test(is_not_implemented:bool)->bool|str:
-    return 'not implemented' if is_not_implemented else decipher_list_text(cipher, key)==text
-print_test(f"ciphering text  {text}", True, __get_result_test(True))
+print_test(
+    "cipher/decipher round trip: long text",
+    text,
+    decipher_list_text(cipher, key),
+)
 
 if __name__ == "__main__":
     print_results()
