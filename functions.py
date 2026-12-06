@@ -1,6 +1,5 @@
 from itertools import batched
 from math import ceil
-import re
 
 _GROUP_MARKER = "xxx"
 
@@ -72,9 +71,13 @@ def _preserve_leading_spaces(groups: list[str], marker: str) -> list[str]:
     size = len(result)
     for i in range(1, size):
         if result[i].startswith(" "):
-            spaces = re.findall("^\\s+", result[i])[0]
-            result[i] = result[i].replace(spaces, "", count=1)
-            result[i-1] = result[i-1] + spaces
+            space_count = len(result[i]) - len(result[i].lstrip(" "))
+            spaces = " " * space_count
+            result[i] = result[i][space_count:]
+            previous_index = i - 1
+            while previous_index > 0 and not result[previous_index]:
+                previous_index -= 1
+            result[previous_index] += spaces
     return result
 
 
