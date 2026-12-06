@@ -1,4 +1,11 @@
-def cipher_text(plain_text: str, key:str)->list[str]:
+from itertools import batched
+from math import ceil
+import re
+
+_GROUP_MARKER = "xxx"
+
+
+def cipher_text(plain_text: str, key: str) -> list[str]:
     """
     'plain_text' - being ciphered text containing only printable ASCII symbols
     'key' - string containing non-repeated printable ASCII symbols
@@ -17,7 +24,18 @@ def cipher_text(plain_text: str, key:str)->list[str]:
     to symbols of 'key'
     - list of such strings is returned (So far we cannot get from the list string as cipher text)  
     """
-    return []
+    result = []
+    if plain_text:
+        groups = _split_text_into_groups(plain_text)
+        prepared_groups = _preserve_leading_spaces(groups, _GROUP_MARKER)
+
+        for group in prepared_groups:
+            number = _text_group_to_base95_number(group)
+            result.append(_number_to_key_text(number, key))
+
+    return result
+
+
 def decipher_list_text(list_text: list[str], key: str) -> str:
     """
     'list_text' - list of the strings presenting ciphered text from 'cipher_text'
@@ -28,4 +46,48 @@ def decipher_list_text(list_text: list[str], key: str) -> str:
     - convert list of the numbers to list of the strings by 95-th numeral system 
     - get plain text by joining list of the strings and return it
     """ 
-    return "" 
+    return "not implemented"
+
+
+def _split_text_into_groups(plain_text: str) -> list[str]:
+    """Split text according to the task's group-size rule."""
+    count = ceil(len(plain_text) * 0.05)
+    return ["".join(x) for x in batched(plain_text, count)]
+
+
+def _preserve_leading_spaces(groups: list[str], marker: str) -> list[str]:
+    """Move group-leading spaces left and attach a marker to the first group."""
+    result = groups.copy()
+    result[0] = marker + result[0]
+
+    size = len(result)
+    for i in range(1, size):
+        if result[i].startswith(" "):
+            spaces = re.findall("^\\s+", result[i])[0]
+            result[i] = result[i].replace(spaces, "", count=1)
+            result[i-1] = result[i-1] + spaces
+    return result
+
+
+def _text_group_to_base95_number(group: str) -> int:
+    """Convert a printable-ASCII group into one base-95 value."""
+    result = 0
+    size = len(group)
+    position = 0
+
+    for i in range(size-1, -1, -1):
+        code = (ord(group[i]) - 32) * (95**position)
+        result += code
+        position += 1
+
+    return result
+
+
+def _number_to_key_text(number: int, key: str) -> str:
+    """Represent a non-negative number using the digits supplied by key."""
+    result = ""
+    baseX = len(key)
+    while number > 0:
+        number, digit = divmod(number, baseX)
+        result += key[digit]
+    return result[-1::-1]
