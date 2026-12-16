@@ -17,7 +17,7 @@ def ipv4_pattern() -> str:
     255.255.255.0
     100.199.0.0
     """
-    return rf'(?:{ip_octet_pattern()})\.(?:{ip_octet_pattern()})\.(?:{ip_octet_pattern()})\.(?:{ip_octet_pattern()})'
+    return rf'(?:(?:{ip_octet_pattern()})\.){{3}}(?:{ip_octet_pattern()})'
 def is_ipv4(ip_address:str)->bool:
     return re.fullmatch(ipv4_pattern(),ip_address) is not None
 def mobile_israel_pattern() ->str:
@@ -39,6 +39,3 @@ def mobile_israel_pattern() ->str:
     return r'(?:\+972\-|0)5\d\-?\d{7}'
 def is_mobile_israel(phone_number: str)->bool:
     return re.fullmatch(mobile_israel_pattern(),phone_number) is not None
-
-if __name__ == "__main__":
-    print(ipv4_pattern())
