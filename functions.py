@@ -36,7 +36,7 @@ def mobile_israel_pattern() ->str:
     0597334455
 
     """
-    return ''
+    return r'(?:\+972\-|0)5\d\-?\d{7}'
 def is_mobile_israel(phone_number: str)->bool:
     return re.fullmatch(mobile_israel_pattern(),phone_number) is not None
 
