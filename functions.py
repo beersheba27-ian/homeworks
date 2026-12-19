@@ -36,8 +36,8 @@ def _parse_normalized_expr(
 ) -> tuple[str, list[str], list[str]] | None:
     operand_pattern_negative = rf"-(?:{_number_pattern()}|{_name_pattern()})"
     operand_pattern_positive = operand_pattern_negative[1:]
-    operand_pattern = rf"(?:(?<=//)|(?<=\*\*)|(?<=[+\-*/%])){operand_pattern_negative}|(?:^{operand_pattern_negative})|{operand_pattern_positive}"
-    
+    operand_pattern = rf"(?<=[+\-*/%]){operand_pattern_negative}|(?:^{operand_pattern_negative})|{operand_pattern_positive}"
+
     operand_re = re.compile(operand_pattern)
     operator_re = re.compile(_operator_pattern())
     operands: list[str] = []
