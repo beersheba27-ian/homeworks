@@ -10,5 +10,15 @@ def get_breaking_point()->int:
     """
     returns breaking point value only using the above access_point function
     """ 
-    result = -1
-    return result
+    min = MIN_BRAKING_POINT
+    max = MAX_BRAKING_POINT
+
+    while min < max:
+        mid = min + (max - min) // 2
+        try:
+            access_point(mid)
+        except ValueError:
+            max = mid
+        else:
+            min = mid + 1
+    return min
