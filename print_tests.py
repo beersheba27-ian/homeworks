@@ -17,12 +17,13 @@ def _test_get_breaking_point():
     except ValueError:
         is_current_more_or_equal = True
 
-    try:
-        access_point(found_breaking_point - 1)
-    except ValueError:
-        pass
-    else:
-        is_previous_less = True
+    if is_current_more_or_equal:
+        try:
+            access_point(found_breaking_point - 1)
+        except ValueError:
+            pass
+        else:
+            is_previous_less = True
 
     return is_current_more_or_equal and is_previous_less
 
