@@ -9,6 +9,9 @@ class Company:
     #All field names should have dubble uderscore prefix (__) for designating private access
     __employees: dict[int, Employee]
 
+    def __init__(self) -> None:
+        self.__employees = {}
+
     def add_employee(self, empl: Employee)->None:
         """
         adds new Employee object
